@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T13:32:31.408492Z",
+  "generated_at": "2026-11-30T13:32:49.221819Z",
   "source_mode": "live",
   "fixture_name": null,
   "window_days": 30,
@@ -19,20 +19,20 @@
   },
   "ci": {
     "window_days": 30,
-    "window_start": "2026-10-30T13:32:31.408492Z",
+    "window_start": "2026-10-31T13:32:49.221819Z",
     "completed_runs": 499,
-    "failure_runs": 52,
-    "failure_rate": 10.420841683366733,
+    "failure_runs": 55,
+    "failure_rate": 11.022044088176353,
     "rerun_runs": 0,
     "rerun_rate": 0.0,
     "top_failing_workflows": [
       {
         "workflow_name": "Factory Implement",
-        "failures": 26
+        "failures": 28
       },
       {
         "workflow_name": "Web Next Validate",
-        "failures": 14
+        "failures": 15
       },
       {
         "workflow_name": "CI Fallback",
@@ -49,14 +49,14 @@
     ],
     "agents": {
       "Mention Triage": {
-        "completed_runs": 68,
+        "completed_runs": 70,
         "failure_runs": 0,
         "failure_rate": 0.0,
         "rerun_runs": 0,
         "rerun_rate": 0.0
       },
       "Approved Mention Execution": {
-        "completed_runs": 64,
+        "completed_runs": 68,
         "failure_runs": 0,
         "failure_rate": 0.0,
         "rerun_runs": 0,
@@ -89,13 +89,13 @@
     {
       "discussion_number": 43,
       "discussion_title": "[task] [idea][endorsed] Isolate intrusive CI jobs onto a Tart VM runner lane",
-      "days_since_activity": 258.87106954273145,
+      "days_since_activity": 259.8712757154977,
       "discussion_url": "https://github.com/fairchild/workspaces/discussions/43"
     },
     {
       "discussion_number": 110,
       "discussion_title": "[idea][endorsed] Fix environment status color semantics in New Workspace sheet",
-      "days_since_activity": 249.96316445013886,
+      "days_since_activity": 250.96337062290507,
       "discussion_url": "https://github.com/fairchild/workspaces/discussions/110"
     }
   ],
@@ -108,13 +108,13 @@
         {
           "discussion_number": 43,
           "discussion_title": "[task] [idea][endorsed] Isolate intrusive CI jobs onto a Tart VM runner lane",
-          "days_since_activity": 258.87106954273145,
+          "days_since_activity": 259.8712757154977,
           "discussion_url": "https://github.com/fairchild/workspaces/discussions/43"
         },
         {
           "discussion_number": 110,
           "discussion_title": "[idea][endorsed] Fix environment status color semantics in New Workspace sheet",
-          "days_since_activity": 249.96316445013886,
+          "days_since_activity": 250.96337062290507,
           "discussion_url": "https://github.com/fairchild/workspaces/discussions/110"
         }
       ],
