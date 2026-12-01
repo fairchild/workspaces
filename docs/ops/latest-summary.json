@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T13:32:49.221819Z",
+  "generated_at": "2026-12-01T13:38:26.213247Z",
   "source_mode": "live",
   "fixture_name": null,
   "window_days": 30,
@@ -19,16 +19,16 @@
   },
   "ci": {
     "window_days": 30,
-    "window_start": "2026-10-31T13:32:49.221819Z",
+    "window_start": "2026-11-01T13:38:26.213247Z",
     "completed_runs": 499,
-    "failure_runs": 55,
-    "failure_rate": 11.022044088176353,
+    "failure_runs": 56,
+    "failure_rate": 11.22244488977956,
     "rerun_runs": 0,
     "rerun_rate": 0.0,
     "top_failing_workflows": [
       {
         "workflow_name": "Factory Implement",
-        "failures": 28
+        "failures": 30
       },
       {
         "workflow_name": "Web Next Validate",
@@ -40,7 +40,7 @@
       },
       {
         "workflow_name": "CI",
-        "failures": 3
+        "failures": 2
       },
       {
         "workflow_name": "CD",
@@ -56,7 +56,7 @@
         "rerun_rate": 0.0
       },
       "Approved Mention Execution": {
-        "completed_runs": 68,
+        "completed_runs": 66,
         "failure_runs": 0,
         "failure_rate": 0.0,
         "rerun_runs": 0,
@@ -89,13 +89,13 @@
     {
       "discussion_number": 43,
       "discussion_title": "[task] [idea][endorsed] Isolate intrusive CI jobs onto a Tart VM runner lane",
-      "days_since_activity": 259.8712757154977,
+      "days_since_activity": 260.8751760792477,
       "discussion_url": "https://github.com/fairchild/workspaces/discussions/43"
     },
     {
       "discussion_number": 110,
       "discussion_title": "[idea][endorsed] Fix environment status color semantics in New Workspace sheet",
-      "days_since_activity": 250.96337062290507,
+      "days_since_activity": 251.9672709866551,
       "discussion_url": "https://github.com/fairchild/workspaces/discussions/110"
     }
   ],
@@ -108,13 +108,13 @@
         {
           "discussion_number": 43,
           "discussion_title": "[task] [idea][endorsed] Isolate intrusive CI jobs onto a Tart VM runner lane",
-          "days_since_activity": 259.8712757154977,
+          "days_since_activity": 260.8751760792477,
           "discussion_url": "https://github.com/fairchild/workspaces/discussions/43"
         },
         {
           "discussion_number": 110,
           "discussion_title": "[idea][endorsed] Fix environment status color semantics in New Workspace sheet",
-          "days_since_activity": 250.96337062290507,
+          "days_since_activity": 251.9672709866551,
           "discussion_url": "https://github.com/fairchild/workspaces/discussions/110"
         }
       ],
