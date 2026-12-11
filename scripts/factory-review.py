@@ -173,6 +173,9 @@ class GitHubClient:
         payload = dict(self.request(f"/repos/{self.repository}/actions/runs/{run_id}/jobs"))
         return [dict(job) for job in payload.get("jobs") or []]
 
+    def workflow_run(self, run_id: int) -> dict[str, Any]:
+        return dict(self.request(f"/repos/{self.repository}/actions/runs/{run_id}"))
+
     def _paginated(self, path: str) -> list[dict[str, Any]]:
         items: list[dict[str, Any]] = []
         page = 1
@@ -282,6 +285,7 @@ def latest_review_by(
     *,
     reviewer: str,
     head_sha: str,
+    as_of: str = "",
 ) -> dict[str, Any] | None:
     """The reviewer's most recent submitted verdict on this exact head.
 
@@ -292,6 +296,13 @@ def latest_review_by(
     resolution and the API returns reviews chronologically, so on a tie the
     list order is the only thing that still knows which came second -- and
     `max` alone would answer with the first.
+
+    `as_of`, when given, excludes anything submitted after that ISO 8601
+    timestamp (#1552): live state answers "what is standing right now",
+    which is the wrong question for a run deciding what *it* was admitted to
+    answer, because "right now" keeps moving while the run itself is still on
+    the runner. Comparing as plain strings is safe here only because GitHub
+    always returns `submitted_at` in this one zero-padded `...Z` form.
     """
     expected_login = REVIEWER_BOTS[reviewer].casefold()
     mine = [
@@ -300,6 +311,7 @@ def latest_review_by(
         if str((review.get("user") or {}).get("login") or "").casefold() == expected_login
         and str(review.get("commit_id") or "") == head_sha
         and str(review.get("state") or "").upper() != "COMMENTED"
+        and (not as_of or str(review.get("submitted_at") or "") <= as_of)
     ]
     if not mine:
         return None
@@ -314,6 +326,7 @@ def standing_rejection_id(
     *,
     reviewer: str,
     head_sha: str,
+    as_of: str = "",
 ) -> int | None:
     """The id of the reviewer's standing CHANGES_REQUESTED verdict on this head.
 
@@ -324,8 +337,19 @@ def standing_rejection_id(
     review" a mechanism rather than a hope -- a body edit and the Factory
     Revise dispatch that accompanies it both arrive, and the second one finds
     the objection already superseded (#1509).
+
+    `as_of` bounds that binding to what was standing no later than the given
+    moment, rather than whatever is standing live right now (#1552). Admission
+    is not serialized -- only the reviewer jobs are -- so a second admission
+    can run well after the first reviewer has already posted a fresh verdict
+    answering the very objection this run was also dispatched for. Binding
+    live would pick up that fresh verdict and think it is the one *this* run
+    was asked to answer; its preflight then finds that wrong verdict still
+    standing and reviews again. Passing the run's own trigger time here (the
+    one fact unaffected by how long admission itself took to execute) recovers
+    the verdict that was actually standing when this run was dispatched.
     """
-    standing = latest_review_by(reviews, reviewer=reviewer, head_sha=head_sha)
+    standing = latest_review_by(reviews, reviewer=reviewer, head_sha=head_sha, as_of=as_of)
     if standing is None or str(standing.get("state") or "").upper() != "CHANGES_REQUESTED":
         return None
     identifier = standing.get("id")
@@ -770,6 +794,22 @@ def require_env(name: str) -> str:
     return value
 
 
+def run_trigger_time(client: GitHubClient) -> str:
+    """When this workflow run itself was created, not when this step got to run.
+
+    Admission and preflight both execute inside the same GitHub Actions run
+    (one `GITHUB_RUN_ID`), so both calls recover the same timestamp -- one
+    unaffected by queueing or by how long a concurrent reviewer job takes to
+    post (#1552). Absent outside of Actions (tests, local runs), which keeps
+    `standing_rejection_id`'s `as_of` unset and the binding exactly as it was
+    before this existed.
+    """
+    run_id = os.environ.get("GITHUB_RUN_ID", "").strip()
+    if not run_id:
+        return ""
+    return str(client.workflow_run(int(run_id)).get("created_at") or "")
+
+
 def main() -> int:
     args = parse_args()
     client = GitHubClient(
@@ -861,7 +901,10 @@ def main() -> int:
     ):
         standing_review = str(
             standing_rejection_id(
-                reviews, reviewer=decision.reviewer, head_sha=head_sha
+                reviews,
+                reviewer=decision.reviewer,
+                head_sha=head_sha,
+                as_of=run_trigger_time(client),
             )
             or ""
         )
