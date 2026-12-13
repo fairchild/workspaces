@@ -1,6 +1,6 @@
 # Ops Dashboard
 
-Last updated: `2026-12-12T13:33:11.222916Z`
+Last updated: `2026-12-13T13:32:36.904313Z`
 Source: `live`
 
 ## Funnel
@@ -23,11 +23,11 @@ Source: `live`
 | Metric | Value |
 |---|---:|
 | Completed runs | 499 |
-| Failure rate | 8.62% |
+| Failure rate | 8.82% |
 | Rerun rate | 0.00% |
 
 Top failing workflows:
-- `Factory Implement` — 30 failure(s)
+- `Factory Implement` — 31 failure(s)
 - `PR Readiness` — 4 failure(s)
 - `Web Next Validate` — 4 failure(s)
 - `CI — Agent Scripts` — 2 failure(s)
@@ -37,8 +37,8 @@ Top failing workflows:
 
 | Agent | Runs | Failures | Rate | Reruns | Rerun Rate |
 |---|---:|---:|---:|---:|---:|
-| Approved Mention Execution | 71 | 0 | 0.00% | 0 | 0.00% |
-| Mention Triage | 78 | 0 | 0.00% | 0 | 0.00% |
+| Approved Mention Execution | 72 | 0 | 0.00% | 0 | 0.00% |
+| Mention Triage | 79 | 0 | 0.00% | 0 | 0.00% |
 
 ## Perf Snapshot
 
@@ -52,8 +52,8 @@ Freshness: n/a days
 
 ## Stale Planned Work
 
-- #43 — [task] [idea][endorsed] Isolate intrusive CI jobs onto a Tart VM runner lane (271.9 days idle)
-- #110 — [idea][endorsed] Fix environment status color semantics in New Workspace sheet (263.0 days idle)
+- #43 — [task] [idea][endorsed] Isolate intrusive CI jobs onto a Tart VM runner lane (272.9 days idle)
+- #110 — [idea][endorsed] Fix environment status color semantics in New Workspace sheet (264.0 days idle)
 
 ## Current Breaches
 
