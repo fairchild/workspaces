@@ -1,6 +1,6 @@
 # Ops Dashboard
 
-Last updated: `2026-12-15T13:35:17.696354Z`
+Last updated: `2026-12-16T13:32:26.565128Z`
 Source: `live`
 
 ## Funnel
@@ -23,13 +23,13 @@ Source: `live`
 | Metric | Value |
 |---|---:|
 | Completed runs | 499 |
-| Failure rate | 8.82% |
+| Failure rate | 8.62% |
 | Rerun rate | 0.00% |
 
 Top failing workflows:
 - `Factory Implement` — 31 failure(s)
 - `PR Readiness` — 4 failure(s)
-- `Web Next Validate` — 4 failure(s)
+- `Web Next Validate` — 3 failure(s)
 - `CI — Agent Scripts` — 2 failure(s)
 - `CI Fallback` — 1 failure(s)
 
@@ -52,8 +52,8 @@ Freshness: n/a days
 
 ## Stale Planned Work
 
-- #43 — [task] [idea][endorsed] Isolate intrusive CI jobs onto a Tart VM runner lane (274.9 days idle)
-- #110 — [idea][endorsed] Fix environment status color semantics in New Workspace sheet (266.0 days idle)
+- #43 — [task] [idea][endorsed] Isolate intrusive CI jobs onto a Tart VM runner lane (275.9 days idle)
+- #110 — [idea][endorsed] Fix environment status color semantics in New Workspace sheet (267.0 days idle)
 
 ## Current Breaches
 
