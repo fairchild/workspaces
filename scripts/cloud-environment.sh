@@ -11,8 +11,8 @@ export repo=/home/user/workspaces
 export raw=https://raw.githubusercontent.com/fairchild/workspaces/main
 export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 
-export mise_version=v2026.11.5
-export mise_sha256=7a5b051d6f17d335c502f8047a5175cf3103f347d91942771c60da4e302ebcb0
+export mise_version=v2026.12.12
+export mise_sha256=cc98a038f7c1cc65842e94f2f6640c030f992482163f50cdb86f38232b6a7a7b
 export prek_version=0.3.4
 export swift_format_version=604.0.0
 export swift_format_sha256=90c1263e0a1f4cd7ec4242cb7c1d79433badb7f03c01bf2b0dfcb592d0986801
