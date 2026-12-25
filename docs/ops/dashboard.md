@@ -1,6 +1,6 @@
 # Ops Dashboard
 
-Last updated: `2026-12-24T13:32:52.871342Z`
+Last updated: `2026-12-25T13:32:25.359403Z`
 Source: `live`
 
 ## Funnel
@@ -52,8 +52,8 @@ Freshness: n/a days
 
 ## Stale Planned Work
 
-- #43 — [task] [idea][endorsed] Isolate intrusive CI jobs onto a Tart VM runner lane (283.9 days idle)
-- #110 — [idea][endorsed] Fix environment status color semantics in New Workspace sheet (275.0 days idle)
+- #43 — [task] [idea][endorsed] Isolate intrusive CI jobs onto a Tart VM runner lane (284.9 days idle)
+- #110 — [idea][endorsed] Fix environment status color semantics in New Workspace sheet (276.0 days idle)
 
 ## Current Breaches
 
