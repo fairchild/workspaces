@@ -91,9 +91,9 @@ const DEV_TTYD_TOKEN_SECRET = "dev-only-fallback-do-not-use-in-prod";
  * against a stale cached snapshot. Keep in sync with
  * `scripts/verify-mise-security.sh` (MISE_EXPECTED_*).
  */
-const MISE_VERSION = "v2026.11.5";
+const MISE_VERSION = "v2026.12.21";
 const MISE_SHA256 =
-	"7a5b051d6f17d335c502f8047a5175cf3103f347d91942771c60da4e302ebcb0";
+	"43f7f3f2176f0cbf5ff69345604c86d55d6dacf062a73c5a4805b952afe406c0";
 
 /**
  * Content fingerprint of the pinned tools baked into the base snapshot. Any
