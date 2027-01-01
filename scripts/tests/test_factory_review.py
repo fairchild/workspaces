@@ -965,6 +965,25 @@ class FactoryReviewTests(unittest.TestCase):
             self.assertEqual(factory_review.main(), 0)
         return buffer.getvalue()
 
+    def main_decision_with_run_id(self, client, run_id: str, *argv: str) -> str:
+        buffer = io.StringIO()
+        with (
+            mock.patch.object(factory_review, "GitHubClient", return_value=client),
+            mock.patch.dict(
+                "os.environ",
+                {
+                    "GITHUB_REPOSITORY": self.REPOSITORY,
+                    "GH_TOKEN": "token",
+                    "GITHUB_OUTPUT": "",
+                    "GITHUB_RUN_ID": run_id,
+                },
+            ),
+            mock.patch.object(sys, "argv", ["factory-review.py", *argv]),
+            contextlib.redirect_stdout(buffer),
+        ):
+            self.assertEqual(factory_review.main(), 0)
+        return buffer.getvalue()
+
     def review_client(self, reviews):
         client = mock.Mock()
         client.pull_request.return_value = self.ready_pull_request()
@@ -1117,6 +1136,62 @@ class FactoryReviewTests(unittest.TestCase):
             factory_review.standing_rejection_id(
                 rejected_then_approved, reviewer="plat", head_sha="headsha"
             )
+        )
+
+    def test_admission_binds_to_what_was_standing_at_its_own_trigger_time(self) -> None:
+        # #1552: admission is not serialized -- only the reviewer jobs are --
+        # so a second admission can execute well after the first reviewer has
+        # already posted a fresh verdict answering the very objection this
+        # run was also dispatched for. Binding to live state would pick up
+        # that fresh verdict and think it is the one this run was asked to
+        # answer, so one objection would get two reviews.
+        original = self.stale_reviews(review_id=4242, submitted_at="2026-08-27T02:00:00Z")
+        # A concurrent run's reviewer already answered it by the time this
+        # run's admission actually executes.
+        already_answered = original + self.stale_reviews(
+            review_id=4299, submitted_at="2026-08-27T02:30:00Z"
+        )
+        self.assertEqual(
+            factory_review.standing_rejection_id(
+                already_answered, reviewer="plat", head_sha="headsha", as_of=""
+            ),
+            4299,
+            "live, unbounded state sees only the fresher verdict",
+        )
+        self.assertEqual(
+            factory_review.standing_rejection_id(
+                already_answered,
+                reviewer="plat",
+                head_sha="headsha",
+                as_of="2026-08-27T02:05:00Z",
+            ),
+            4242,
+            "bounded to this run's own trigger time, the fresher verdict "
+            "posted after that moment does not count",
+        )
+
+        client = self.review_client(already_answered)
+        client.workflow_run.return_value = {"created_at": "2026-08-27T02:05:00Z"}
+        output = self.main_decision_with_run_id(
+            client, "99", "--pr", "1509", "--body-edit-review",
+        )
+        self.assertIn(
+            "standing_review=4242",
+            output,
+            "admission binds to the objection its own trigger was answering, "
+            "not to whatever happens to be standing by the time it runs",
+        )
+        client.workflow_run.assert_called_once_with(99)
+
+    def test_a_trigger_time_lookup_is_unavailable_outside_actions(self) -> None:
+        # No GITHUB_RUN_ID means no workflow run to ask, so the binding falls
+        # back to exactly its pre-#1552 behavior rather than failing closed.
+        client = self.review_client(self.stale_reviews(review_id=4242))
+        self.assertEqual(factory_review.run_trigger_time(client), "")
+        client.workflow_run.assert_not_called()
+        self.assertIn(
+            "standing_review=4242",
+            self.main_decision(client, "--pr", "1509", "--body-edit-review"),
         )
 
     def test_the_executor_binds_each_reviewer_preflight_to_that_verdict(self) -> None:
