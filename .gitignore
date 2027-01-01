@@ -21,6 +21,9 @@ Frameworks/
 # Signing credentials (NEVER commit these)
 scripts/signing-config.sh
 
+# Personal mise overrides
+mise.local.toml
+
 # Session artifacts (ephemeral, agent-specific)
 .context/
 .dev-data/

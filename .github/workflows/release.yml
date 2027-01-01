@@ -83,6 +83,9 @@ jobs:
     # signing. The legacy release environment retains its reviewer gate.
     environment: release-candidate
     timeout-minutes: 120
+    env:
+      # Every tool, the ones a task installs later too, comes from mise.lock.
+      MISE_LOCKED: "1"
     permissions:
       contents: read
     outputs:
@@ -147,7 +150,7 @@ jobs:
           # Upstream prunes release assets from old versions, and this step
           # fails on a cache miss rather than at pin time, so an unrefreshed pin
           # here surfaces as a 404 mid-release (#1297).
-          version: 2026.11.5
+          version: 2026.12.18
           install: true
           cache: true
 

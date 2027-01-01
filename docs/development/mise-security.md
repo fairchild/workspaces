@@ -10,7 +10,10 @@ configs can affect every later command in a checkout.
   `./scripts/setup`.
 - `./scripts/setup` rejects mise configs that contain `[env]`, `[hooks]`,
   `trusted_config_paths`, `yes = true`, `ci = true`, `_.source`, or `_.file`.
-- Root tool installs run in locked mode against the checked-in `mise.lock`.
+- Root tool installs run in locked mode against the checked-in `mise.lock`. The
+  CI and release build jobs set `MISE_LOCKED=1`, so nothing installs outside it.
+- `.mise.toml` refuses a locked download with no checksum and the `asdf` and
+  `vfox` backends, and waits 7 days before a new tool release can be locked.
 - GhosttyKit falls back to `mise exec --locked` only when the patched Homebrew
   `zig` binary is unavailable.
 - The hosted agent sandbox installs a pinned mise release and verifies its
