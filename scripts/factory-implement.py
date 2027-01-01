@@ -149,6 +149,25 @@ REFUSED_PATH_LENGTH_CAP = 200
 # anything else becomes "?" rather than markdown, a mention, or a fence.
 UNSAFE_PATH_CHARS_RE = re.compile(r"[^A-Za-z0-9._/-]+")
 
+# The implement job dies with nothing more than "exit 1" when the contributor
+# process itself crashes rather than being refused by the scope guard above
+# (#1547): the contributor's own crash handling lives in run-contributor.py,
+# which captures the process's stderr and whether a stream-json `result` event
+# ever appeared, and would export it the same way REFUSED_PATHS_ENV crosses
+# from the implement job to this one. That emitter and the workflow wiring to
+# carry it both sit under `.agents/` and `.github/workflows/`, paths this
+# lane's own patch policy refuses to touch without the `privileged-agent-patch`
+# label (patch_policy.SENSITIVE_PATH_PREFIXES) -- so this file is wired to
+# consume the reason the moment that companion change lands, and reads as
+# empty today. Reading the env var defensively (default "") is what makes
+# landing this half first safe: nothing populates it until the wiring exists.
+CRASH_REASON_ENV = "FACTORY_CONTRIBUTOR_CRASH_REASON"
+CRASH_REASON_LENGTH_CAP = 300
+# A crash reason is the contributor process's own stderr tail -- untrusted
+# text the same way a refused path is, so it gets the same treatment: no
+# backtick can open a fence, no "@" can ping someone, and it is one line.
+UNSAFE_REASON_CHARS_RE = re.compile(r"[`@]")
+
 
 class FactoryImplementError(RuntimeError):
     """Raised when a dispatch cannot be evaluated or mutated safely."""
@@ -650,8 +669,24 @@ def display_refused_path(path: str) -> str:
     return UNSAFE_PATH_CHARS_RE.sub("?", path)[:REFUSED_PATH_LENGTH_CAP]
 
 
-def rollback_comment(run_url: str, refused_paths: list[str]) -> str:
+def display_crash_reason(reason: str) -> str:
+    """One line safe to drop into a comment: no fence, no mention, no newline."""
+    collapsed = " ".join(reason.split())
+    return UNSAFE_REASON_CHARS_RE.sub("'", collapsed)[:CRASH_REASON_LENGTH_CAP]
+
+
+def rollback_comment(run_url: str, refused_paths: list[str], crash_reason: str = "") -> str:
+    # A refused patch (#1548) names a more specific, more actionable gap than
+    # a bare crash reason, so it wins when both signals are somehow present —
+    # today they never are, since the refusal always happens before the
+    # routing step the crash would come from.
     if not refused_paths:
+        if crash_reason.strip():
+            return (
+                APRIL_ATTRIBUTION
+                + "Factory implementation run failed and restored ready: "
+                + f"{run_url}\n\nReason: {display_crash_reason(crash_reason)}"
+            )
         return (
             APRIL_ATTRIBUTION
             + f"Factory implementation run failed and restored ready: {run_url}"
@@ -1072,6 +1107,7 @@ def rollback(
         rollback_comment(
             run_url,
             parse_refused_paths(os.environ.get(REFUSED_PATHS_ENV, "")),
+            os.environ.get(CRASH_REASON_ENV, "").strip(),
         ),
     )
 
