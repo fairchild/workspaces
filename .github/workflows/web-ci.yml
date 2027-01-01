@@ -21,7 +21,9 @@ concurrency:
 jobs:
   build-test:
     name: Lint, Typecheck & Build
-    runs-on: ubuntu-latest
+    # Playwright 1.58 in web/ has no build for the Ubuntu 26.04 that
+    # ubuntu-latest now means.
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     defaults:
       run:

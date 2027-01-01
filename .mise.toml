@@ -1,5 +1,12 @@
 [settings]
 lockfile = true
+lockfile_platforms = ["macos-arm64", "linux-x64"]
+# When mise picks a version, skip releases under a week old. Exact pins are exempt.
+minimum_release_age = "7d"
+# These backends run plugin code from any repository.
+disable_backends = ["asdf", "vfox"]
+# Refuse a locked download that has no checksum in mise.lock.
+locked_require_checksum = true
 
 [tools]
 zig = "0.17.0"
