@@ -322,6 +322,7 @@ class SecurityHardeningTests(unittest.TestCase):
             self.assertRegex(entry["checksum"], r"^sha256:[a-f0-9]{64}$")
             self.assertTrue(entry["url"].startswith("https://"))
 
+    # intent: guard
     def test_mise_installs_only_locked_checksummed_tools(self) -> None:
         settings = tomllib.loads((REPO_ROOT / ".mise.toml").read_text())["settings"]
         self.assertTrue(settings["lockfile"])
