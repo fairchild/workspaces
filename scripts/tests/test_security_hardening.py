@@ -322,6 +322,17 @@ class SecurityHardeningTests(unittest.TestCase):
             self.assertRegex(entry["checksum"], r"^sha256:[a-f0-9]{64}$")
             self.assertTrue(entry["url"].startswith("https://"))
 
+    def test_mise_installs_only_locked_checksummed_tools(self) -> None:
+        settings = tomllib.loads((REPO_ROOT / ".mise.toml").read_text())["settings"]
+        self.assertTrue(settings["lockfile"])
+        self.assertTrue(settings["locked_require_checksum"])
+        self.assertEqual(settings["minimum_release_age"], "7d")
+        self.assertEqual(settings["disable_backends"], ["asdf", "vfox"])
+        self.assertEqual(settings["lockfile_platforms"], ["macos-arm64", "linux-x64"])
+        for workflow in ("ci.yml", "release.yml"):
+            text = (REPO_ROOT / ".github/workflows" / workflow).read_text()
+            self.assertIn('      MISE_LOCKED: "1"\n', text, workflow)
+
     def test_mise_invocations_are_locked_and_pinned(self) -> None:
         verify_mise = (REPO_ROOT / "scripts/verify-mise-security.sh").read_text()
         self.assertIn("MISE_EXPECTED_VERSION=\"v2026.12.18\"", verify_mise)
